@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Account Deletion Request - LuvDial</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #ff4d6d;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e63956;
+    }
+
+    .note {
+      font-size: 12px;
+      color: #888;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .success {
+      display: none;
+      text-align: center;
+      color: green;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Delete Your Account</h2>
+  <p>Request permanent deletion of your LuvDial account.</p>
+
+  <form id="deleteForm">
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" placeholder="Enter your registered phone number" required>
+
+    <label for="reason">Reason (optional)</label>
+    <textarea id="reason" placeholder="Tell us why you're leaving..."></textarea>
+
+    <button type="submit">Request Deletion</button>
+  </form>
+
+  <div class="success" id="successMsg">
+    Your request has been submitted successfully.
+  </div>
+
+  <div class="note">
+    Your account and all associated data will be permanently deleted within 7 days.
+  </div>
+</div>
+
+<script>
+  document.getElementById("deleteForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Replace this with your backend API call
+    const phone = document.getElementById("phone").value;
+    const reason = document.getElementById("reason").value;
+
+    console.log("Delete request:", { phone, reason });
+
+    // Simulate success
+    document.getElementById("deleteForm").style.display = "none";
+    document.getElementById("successMsg").style.display = "block";
+  });
+</script>
+
+</body>
+</html>
